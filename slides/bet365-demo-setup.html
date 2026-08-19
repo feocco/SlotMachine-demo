@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>bet365 — demo setup</title>
+  <style>
+    :root {
+      --slide-stage: #e6e4dc;
+      --slide-bg: #f7f6f2;
+      --slide-panel: #fffdf9;
+      --slide-text: #26251e;
+      --slide-muted: #63615a;
+      --slide-faint: #6f6b61;
+      --slide-line: #dcd8cc;
+      --slide-shadow: rgb(38 37 30 / 8%);
+      --slide-accent: #f54e00;
+      --slide-accent-strong: #c43f00;
+      --font-sans: Inter, -apple-system, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-mono: "Berkeley Mono", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --cs: #2f2e2a;
+      --ds: #1e4a4a;
+      --nr: #6b3220;
+      --pr: #1f4a32;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+      background: var(--slide-stage); color: var(--slide-text);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+    .frame { position: fixed; inset: 0; display: grid; place-items: center; background: var(--slide-stage); }
+    .stage {
+      width: 1280px; height: 720px; position: relative;
+      background: var(--slide-bg); color: var(--slide-text);
+      overflow: hidden; transform-origin: center center;
+      box-shadow: 0 24px 80px rgb(38 37 30 / 12%);
+    }
+    .stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--slide-accent); z-index: 5; }
+    .slide {
+      display: none; position: absolute; inset: 0;
+      padding: 36px 52px 52px; flex-direction: column; align-items: stretch;
+    }
+    .slide.is-on { display: flex; }
+    h1 {
+      margin: 0 0 6px; font-size: 30px; line-height: 1.12; font-weight: 550; letter-spacing: -0.04em;
+    }
+    .sub {
+      margin: 0 0 18px; font-size: 15.5px; line-height: 1.3; color: var(--slide-accent-strong);
+      font-style: italic; letter-spacing: -0.01em;
+    }
+    .grid4 {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 14px; flex: 1; min-height: 0;
+    }
+    .q {
+      padding: 16px 18px 14px; border-radius: 14px; color: #f4efe6;
+      display: flex; flex-direction: column;
+    }
+    .q h2 {
+      margin: 0 0 10px; font-family: var(--font-mono); font-size: 12px;
+      letter-spacing: 0.14em; text-transform: uppercase; font-weight: 550; color: #f0c08a;
+    }
+    .q ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .q li { font-size: 17px; line-height: 1.28; letter-spacing: -0.02em; }
+    .q.cs { background: var(--cs); }
+    .q.ds { background: var(--ds); }
+    .q.nr { background: var(--nr); }
+    .q.pr { background: var(--pr); position: relative; }
+    .q.pr::after {
+      content: "$"; position: absolute; right: 14px; bottom: 4px;
+      font-size: 52px; font-weight: 650; letter-spacing: -0.06em;
+      color: rgb(240 192 138 / 35%); pointer-events: none; line-height: 1;
+    }
+
+    .why {
+      display: grid; grid-template-columns: 338px 1fr; gap: 16px;
+      flex: 1; min-height: 0;
+    }
+    .rail {
+      background: var(--slide-panel); border: 1px solid var(--slide-line);
+      border-radius: 14px; padding: 14px 16px 12px;
+      display: flex; flex-direction: column; gap: 11px; min-height: 0;
+    }
+    .rail .blk { min-height: 0; }
+    .rail h3 {
+      margin: 0 0 4px; font-family: var(--font-sans); font-size: 13.5px;
+      font-weight: 650; letter-spacing: -0.02em; color: var(--slide-text);
+    }
+    .rail .tag {
+      display: inline-block; margin-left: 6px; font-family: var(--font-mono);
+      font-size: 10px; font-weight: 550; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--slide-accent-strong);
+    }
+    .rail p, .rail li {
+      margin: 0; font-size: 13.5px; line-height: 1.32; color: var(--slide-muted);
+    }
+    .rail ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .rail strong { color: var(--slide-text); font-weight: 550; }
+    .why .grid4 { gap: 10px; }
+    .why .q { padding: 14px 16px 12px; }
+    .why .q h2 {
+      margin: 0 0 8px; font-family: var(--font-sans); font-size: 22px;
+      line-height: 1.1; font-weight: 700; letter-spacing: -0.035em;
+      text-transform: none; color: #fffdf9;
+    }
+    .why .q h2 span {
+      display: block; margin-bottom: 3px; font-family: var(--font-mono);
+      font-size: 11px; font-weight: 550; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #f0c08a;
+    }
+    .why .q li { font-size: 14.5px; line-height: 1.28; }
+
+
+    .flow {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; flex: 1; min-height: 0; align-content: start;
+    }
+    .step {
+      background: var(--slide-panel); border: 1px solid var(--slide-line); border-radius: 12px;
+      padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    }
+    .step .n {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--slide-accent-strong);
+    }
+    .step h3 { margin: 0; font-size: 16px; font-weight: 550; letter-spacing: -0.02em; }
+    .step p { margin: 0; font-size: 13.5px; line-height: 1.32; color: var(--slide-muted); }
+    .loop {
+      margin-top: 12px; padding: 12px 16px; border: 1px dashed var(--slide-line); border-radius: 12px;
+      font-size: 15px; color: var(--slide-muted);
+    }
+    .loop strong { color: var(--slide-text); font-weight: 550; }
+
+    .slide.path {
+      padding: 24px 36px 48px;
+      background: #061428;
+      color: #f4efe6;
+    }
+    .slide.path h1 { color: #f7f6f2; }
+    .slide.path .sub { color: #f0c08a; margin-bottom: 10px; }
+    .drawing {
+      flex: 1; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; overflow: hidden;
+    }
+    .drawing img {
+      width: 100%; height: 100%;
+      object-fit: contain; object-position: center;
+      display: block;
+    }
+
+    .path-wrap {
+      display: grid; grid-template-columns: 328px 1fr; gap: 16px;
+      flex: 1; min-height: 0;
+    }
+    .path-rail {
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 14px 16px 12px;
+      background: rgb(247 246 242 / 6%);
+      border: 1px solid rgb(247 246 242 / 14%);
+      border-radius: 14px;
+      min-height: 0;
+    }
+    .path-rail h3 {
+      margin: 0 0 5px; font-size: 15px; font-weight: 700;
+      letter-spacing: -0.03em; color: #f7f6f2;
+    }
+    .path-rail p {
+      margin: 0; font-size: 14.5px; line-height: 1.35; color: #c9c4b6;
+    }
+    .path-rail strong { color: #f7f6f2; font-weight: 600; }
+    .path-rail .line {
+      margin-top: 2px; padding-top: 12px;
+      border-top: 1px solid rgb(247 246 242 / 14%);
+      font-size: 16px; line-height: 1.3; color: #f7f6f2; font-weight: 550;
+      letter-spacing: -0.02em;
+    }
+    .path-wrap .drawing { min-width: 0; }
+
+
+
+    .beats { display: flex; flex-direction: column; gap: 0; flex: 1; }
+    .beat {
+      display: grid; grid-template-columns: 36px 1fr; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--slide-line);
+    }
+    .beat:last-child { border-bottom: 0; }
+    .beat .n {
+      font-family: var(--font-mono); font-size: 15px; font-weight: 550; color: var(--slide-accent-strong); padding-top: 2px;
+    }
+    .beat h2 { margin: 0 0 4px; font-size: 20px; font-weight: 550; letter-spacing: -0.025em; }
+    .beat p { margin: 0; font-size: 16px; line-height: 1.35; color: var(--slide-muted); }
+
+    .foot {
+      position: absolute; left: 52px; right: 52px; bottom: 16px; z-index: 6;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--slide-faint);
+    }
+    .notes-btn {
+      pointer-events: auto; border: 0; background: transparent; color: var(--slide-faint);
+      font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; cursor: pointer;
+    }
+    .notes-btn:hover, .notes-btn[aria-pressed="true"] { color: var(--slide-accent-strong); }
+    .hit-l, .hit-r { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; cursor: pointer; }
+    .hit-l { left: 0; } .hit-r { right: 0; }
+    .drawer {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; max-height: 42vh;
+      overflow: auto; background: var(--slide-panel); border-top: 1px solid var(--slide-line);
+      box-shadow: 0 -16px 48px var(--slide-shadow); padding: 16px 22px 20px; display: none;
+    }
+    .drawer.is-open { display: block; }
+    .drawer h2 {
+      margin: 0 0 8px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--slide-accent-strong);
+    }
+    .drawer p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.45; color: var(--slide-text); }
+    .drawer p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="stage" id="stage" role="region" aria-label="bet365 demo setup">
+      <div class="hit-l" id="hitL" aria-hidden="true"></div>
+      <div class="hit-r" id="hitR" aria-hidden="true"></div>
+
+      <section class="slide is-on" data-i="0">
+        <h1>Why this demo: bet365</h1>
+        <p class="sub">Current state → desired state. Need / risk if we stay. Payoff if the path works.</p>
+        <div class="why">
+          <aside class="rail">
+            <div class="blk">
+              <h3>Company</h3>
+              <ul>
+                <li>Online betting. Hillside / Bet365 Group.</li>
+                <li>Since 2000. <strong>120 million</strong> customers (Help Centre).</li>
+                <li>FY25 <strong>£4.0bn</strong> (+9%). <strong>1,500 software engineers.</strong></li>
+              </ul>
+            </div>
+            <div class="blk">
+              <h3>Champion <span class="tag">untested</span></h3>
+              <p><strong>Russell Booth</strong>, CPO. Owns AI and software spend. Live team: potential champion. No EB intro yet. Stage 1 test still open.</p>
+            </div>
+            <div class="blk">
+              <h3>Economic buyer <span class="tag">unconfirmed</span></h3>
+              <p><strong>Kamal Kaaba</strong>, CEO Technology. Named once (Centro 31 Jul) as EB above Russell. <strong>Denise Coates</strong>, CEO, above that. Discretionary yes not confirmed.</p>
+            </div>
+            <div class="blk">
+              <h3>Issue</h3>
+              <p>Claude Code + Codex already in. Generating. Pain is maturity and volume, not first AI. KTLO vs new games. TCO still open.</p>
+            </div>
+            <div class="blk">
+              <h3>First proof</h3>
+              <p><strong>Jaco van der Berg</strong>, Head of Digital Transformation. Named app. Pre-POC for that slice, then legacy.</p>
+            </div>
+          </aside>
+          <div class="grid4">
+            <div class="q cs">
+              <h2><span>CS</span>Current state</h2>
+              <ul>
+                <li>26 years of legacy, and 120 million users.</li>
+                <li>1,500 software engineers.</li>
+                <li>High competition, and slow growth.</li>
+                <li>A disjointed gaming experience.</li>
+              </ul>
+            </div>
+            <div class="q ds">
+              <h2><span>DS</span>Desired state</h2>
+              <ul>
+                <li>Higher user share.</li>
+                <li>More time spent on new games.</li>
+                <li>Less time to ship each new feature.</li>
+                <li>Standardised onboarding for a new game.</li>
+              </ul>
+            </div>
+            <div class="q nr">
+              <h2><span>NR</span>Need / risk</h2>
+              <ul>
+                <li>Too much keep-the-lights-on work.</li>
+                <li>Not capturing market growth.</li>
+                <li>Losing users, and the revenue that goes with them.</li>
+                <li>Legal risk from an outdated stack.</li>
+              </ul>
+            </div>
+            <div class="q pr">
+              <h2><span>PR</span>Payoff / results</h2>
+              <ul>
+                <li>User growth.</li>
+                <li>Revenue generation.</li>
+                <li>No fines, or reduced fines.</li>
+                <li>Fewer hours on keep-the-lights-on work.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide path" data-i="1">
+        <h1>The path we will demo: bet365</h1>
+        <p class="sub">One slice, end to end. Same artefacts they already use. Agents in the places that currently wait.</p>
+        <div class="path-wrap">
+          <aside class="path-rail">
+            <div>
+              <h3>Reusable framework</h3>
+              <p>Not a one-off for Jaco’s app. The same path for <strong>every software modernisation slice</strong> after that.</p>
+            </div>
+            <div>
+              <h3>Continuous operation</h3>
+              <p>Online gambling moves too fast for a project that finishes. New games keep landing. This SDLC has to keep running.</p>
+            </div>
+            <div>
+              <h3>First proof, then the factory</h3>
+              <p>Greenfield they already named: 6 weeks → 1 week. Then the same path on legacy. Standardise game onboarding, not a second factory.</p>
+            </div>
+            <p class="line">It is this refactoring that will initiate innovation.</p>
+          </aside>
+          <div class="drawing">
+          <img src="bet365-demo-setup.webp" alt="SDLC path: Research to PRD, Design (Figma, MCP), Technical Plan, plan.md, BUILD, Reviews, PR, Tests, QA video, metrics looping back to PRD">
+        </div>
+        </div>
+      </section>
+
+            <footer class="foot">
+        <span>Demo setup · internal · not a customer leave-behind · 19 Aug 2026</span>
+        <span>
+          <button type="button" class="notes-btn" id="notesBtn" aria-pressed="false">Notes · N</button>
+          <span id="num">1/3</span>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-live="polite">
+    <h2>Speaker notes</h2>
+    <div id="notesBody"></div>
+  </aside>
+
+  <script>
+    const NOTES = [
+      "<p>Left rail is the account, not the talk track. 120 million customers (Help Centre); Face says 1,500 software engineers (Chris). Salesforce SWE_Count__c is 1,538 as of 18 Aug; Karim has said 1.5k then 2k. Stick to 1,500 on the face; FY25 £4.0bn +9% public — do not say ‘slow growth’ as a filing. Russell Booth is CPO and the live team’s potential champion (Centro 31 Jul); champion is untested: no EB intro, Stage 1 still open. Kamal Kaaba as EB is a single Centro mention, not independently repeated — do not brief it as fact. Denise Coates is CEO. Do not put £582k UKGC (Apr 2024) as caused by an outdated stack. Do not put Karim’s $2.5m/month Claude Code figure on the face.</p><p>Right 2×2 is Chris’s original board, in readable English. Message unchanged: 26 years / 120m users / thousands of developers / high competition and slow growth / disjointed gaming; higher user share / more time on new games / less time per feature / standardised onboarding; too much KTLO / not capturing growth / losing users and revenue / legal risk from an outdated stack; user growth / revenue / no or reduced fines / fewer KTLO hours. Face it as his thesis. Landmines: FY25 is +9% public, do not file ‘slow growth’ as a fact; do not put £582k UKGC (Apr 2024) as caused by an outdated stack; ‘xk devs’ on the board, 1,538 SWEs on the left rail. Onsite 28 Jul: Claude Code + Codex takeout; urgent POC; greenfield 6 weeks → 1 week; then legacy. Pain = maturity + volume. Jaco owns the named app. Nightingale is still the security gate and is not on a meeting. Karim/Peter own the live motion. Chris is not on this account. Do not book. Do not send this to the customer.</p>",
+      "<p>Left rail is the talk track around the drawing. This path is the reusable modernisation framework, not a one-off: gambling product cycle is continuous, so the SDLC has to keep running. Line to land: ‘It is this refactoring that will initiate innovation.’ First proof is Jaco’s app (greenfield they named 6 weeks → 1 week), then the same path on legacy. Do not brief it as a signed-off factory programme; it is the thesis of the demo. Walk the drawing as drawn. Russell 3 Aug: how the SDLC changes when ‘devs are just deving agents.’ Do not add unpublished metrics. Do not invent a bet365 token number.</p>"
+    ];
+    const slides = [...document.querySelectorAll(".slide")];
+    const last = slides.length - 1;
+    const numEl = document.getElementById("num");
+    const stage = document.getElementById("stage");
+    const drawer = document.getElementById("drawer");
+    const notesBtn = document.getElementById("notesBtn");
+    const notesBody = document.getElementById("notesBody");
+    let i = 0, notesOn = false;
+    function fit() {
+      stage.style.transform = "scale(" + Math.min(window.innerWidth / 1280, window.innerHeight / 720) + ")";
+    }
+    function render() {
+      slides.forEach((el, n) => el.classList.toggle("is-on", n === i));
+      numEl.textContent = (i + 1) + "/" + slides.length;
+      notesBody.innerHTML = NOTES[i];
+      history.replaceState(null, "", "#" + (i + 1));
+    }
+    function go(n) { i = Math.max(0, Math.min(last, n)); render(); }
+    function toggleNotes() {
+      notesOn = !notesOn;
+      drawer.classList.toggle("is-open", notesOn);
+      notesBtn.setAttribute("aria-pressed", notesOn ? "true" : "false");
+    }
+    window.addEventListener("resize", fit);
+    fit();
+    const fromHash = parseInt(location.hash.replace("#", ""), 10);
+    if (fromHash >= 1 && fromHash <= slides.length) i = fromHash - 1;
+    render();
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      if (k === "ArrowRight" || k === " " || k === "Spacebar" || k === "PageDown") { e.preventDefault(); go(i + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); go(i - 1); }
+      else if (k === "Home") { e.preventDefault(); go(0); }
+      else if (k === "End") { e.preventDefault(); go(last); }
+      else if (k === "n" || k === "N") { e.preventDefault(); toggleNotes(); }
+      else if (k >= "1" && k <= String(slides.length)) { e.preventDefault(); go(Number(k) - 1); }
+    });
+    document.getElementById("hitL").addEventListener("click", () => go(i - 1));
+    document.getElementById("hitR").addEventListener("click", () => go(i + 1));
+    notesBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleNotes(); });
+  </script>
+</body>
+</html>
