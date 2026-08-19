@@ -1,0 +1,135 @@
+[
+  {
+    "id": "katipunero",
+    "name": "Katipunero",
+    "provider": "Dolphin",
+    "category": "originals",
+    "volatility": "medium",
+    "playerCount": 842,
+    "badges": ["original", "flagship"],
+    "gradient": "from-crimson/80 to-dolphin-green/60",
+    "playable": true,
+    "slug": "katipunero"
+  },
+  {
+    "id": "crash",
+    "name": "Crash",
+    "provider": "Dolphin",
+    "category": "originals",
+    "volatility": "high",
+    "playerCount": 1204,
+    "badges": ["original"],
+    "gradient": "from-dolphin-teal/70 to-dolphin-blue/70",
+    "playable": false
+  },
+  {
+    "id": "mines",
+    "name": "Mines",
+    "provider": "Dolphin",
+    "category": "originals",
+    "volatility": "medium",
+    "playerCount": 631,
+    "badges": ["original"],
+    "gradient": "from-dolphin-green/70 to-elevated",
+    "playable": false
+  },
+  {
+    "id": "plinko",
+    "name": "Plinko",
+    "provider": "Dolphin",
+    "category": "originals",
+    "volatility": "low",
+    "playerCount": 512,
+    "badges": ["original"],
+    "gradient": "from-dolphin-blue/70 to-dolphin-teal/50",
+    "playable": false
+  },
+  {
+    "id": "dice",
+    "name": "Dice",
+    "provider": "Dolphin",
+    "category": "originals",
+    "volatility": "medium",
+    "playerCount": 388,
+    "badges": ["original"],
+    "gradient": "from-gold/40 to-dolphin-green/50",
+    "playable": false
+  },
+  {
+    "id": "jeepney-jackpot",
+    "name": "Jeepney Jackpot",
+    "provider": "Manila Reels",
+    "category": "slots",
+    "volatility": "high",
+    "playerCount": 276,
+    "badges": [],
+    "gradient": "from-gold/60 to-crimson/50",
+    "playable": false
+  },
+  {
+    "id": "arnis-strike",
+    "name": "Arnis Strike",
+    "provider": "Manila Reels",
+    "category": "slots",
+    "volatility": "high",
+    "playerCount": 198,
+    "badges": [],
+    "gradient": "from-crimson/60 to-dolphin-blue/40",
+    "playable": false
+  },
+  {
+    "id": "mayon-fortune",
+    "name": "Mayon Fortune",
+    "provider": "Manila Reels",
+    "category": "slots",
+    "volatility": "medium",
+    "playerCount": 245,
+    "badges": [],
+    "gradient": "from-crimson/70 to-gold/50",
+    "playable": false
+  },
+  {
+    "id": "bahay-kubo-reels",
+    "name": "Bahay Kubo Reels",
+    "provider": "Manila Reels",
+    "category": "slots",
+    "volatility": "low",
+    "playerCount": 167,
+    "badges": [],
+    "gradient": "from-dolphin-green/60 to-dolphin-teal/40",
+    "playable": false
+  },
+  {
+    "id": "siete-nights",
+    "name": "Siete Nights",
+    "provider": "Manila Reels",
+    "category": "slots",
+    "volatility": "high",
+    "playerCount": 143,
+    "badges": [],
+    "gradient": "from-gold/50 to-dolphin-blue/60",
+    "playable": false
+  },
+  {
+    "id": "live-baccarat",
+    "name": "Live Baccarat",
+    "provider": "Dolphin Live",
+    "category": "live",
+    "volatility": "low",
+    "playerCount": 89,
+    "badges": [],
+    "gradient": "from-dolphin-blue/60 to-elevated",
+    "playable": false
+  },
+  {
+    "id": "live-roulette",
+    "name": "Live Roulette",
+    "provider": "Dolphin Live",
+    "category": "live",
+    "volatility": "medium",
+    "playerCount": 112,
+    "badges": [],
+    "gradient": "from-dolphin-green/50 to-dolphin-blue/60",
+    "playable": false
+  }
+]

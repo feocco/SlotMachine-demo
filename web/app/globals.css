@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #0f212e;
+  --surface: #1a2c38;
+  --elevated: #213743;
+  --border: #2f4553;
+  --text: #ffffff;
+  --text-muted: #b1bad3;
+  --cta: #00e701;
+  --cta-ink: #0f212e;
+  --dolphin-green: #1b7a4e;
+  --dolphin-teal: #2bb0c7;
+  --dolphin-blue: #1e4db7;
+  --gold: #f5c518;
+  --crimson: #ce1126;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-full: 999px;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-dolphin-green: var(--dolphin-green);
+  --color-dolphin-teal: var(--dolphin-teal);
+  --color-dolphin-blue: var(--dolphin-blue);
+  --color-gold: var(--gold);
+  --color-crimson: var(--crimson);
+  --font-sans: var(--font-inter);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-full: var(--radius-full);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}

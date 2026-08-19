@@ -1,0 +1,19 @@
+[
+  {
+    "id": "katipunero-spins",
+    "type": "challenge",
+    "title": "Complete 50 Katipunero spins",
+    "progress": 32,
+    "target": 50,
+    "reward": "10,000 GC + 2 DC",
+    "detail": "Resets Monday 00:00 PT.",
+    "cta": "Continue"
+  },
+  {
+    "id": "weekend-reload",
+    "type": "promotion",
+    "title": "Weekend reload: 40 DC bonus",
+    "detail": "Buy any $19.99+ Gold Coin pack this weekend. Bonus DC posts after purchase.",
+    "cta": "Get Coins"
+  }
+]

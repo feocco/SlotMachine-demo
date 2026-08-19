@@ -1,0 +1,8 @@
+[
+  { "id": "pack-999", "priceUsd": 9.99, "gc": 100000, "dcBonus": 10, "tag": null },
+  { "id": "pack-1999", "priceUsd": 19.99, "gc": 250000, "dcBonus": 25, "tag": "Weekend reload" },
+  { "id": "pack-4999", "priceUsd": 49.99, "gc": 700000, "dcBonus": 80, "tag": "Most popular" },
+  { "id": "pack-9999", "priceUsd": 99.99, "gc": 1600000, "dcBonus": 200, "tag": null },
+  { "id": "pack-24999", "priceUsd": 249.99, "gc": 4500000, "dcBonus": 600, "tag": "VIP" },
+  { "id": "pack-49999", "priceUsd": 499.99, "gc": 10000000, "dcBonus": 1500, "tag": null }
+]
