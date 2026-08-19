@@ -72,6 +72,15 @@ export function KatipuneroGame() {
   }, [wallet.gc]);
 
   const shuffleInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const spinningRef = useRef(false);
+  const pendingSpinRef = useRef<{
+    gcDelta: number;
+    jackpot: number;
+    reels: SymbolId[];
+    message: string;
+  } | null>(null);
 
   const randomShuffleReels = (): SymbolId[] => {
     const pool = SYMBOLS.map((s) => s.id);
@@ -82,14 +91,55 @@ export function KatipuneroGame() {
     ];
   };
 
+  const clearSpinTimers = () => {
+    if (holdTimer.current) {
+      clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+    }
+    if (settleTimer.current) {
+      clearTimeout(settleTimer.current);
+      settleTimer.current = null;
+    }
+    if (shuffleInterval.current) {
+      clearInterval(shuffleInterval.current);
+      shuffleInterval.current = null;
+    }
+  };
+
+  const commitPendingWallet = () => {
+    const pending = pendingSpinRef.current;
+    if (!pending) return;
+    pendingSpinRef.current = null;
+    const liveGc = useAppStore.getState().wallet.gc;
+    syncWalletFromEngine(liveGc + pending.gcDelta, pending.jackpot);
+    incrementKatipuneroSpin();
+  };
+
+  useEffect(() => {
+    return () => {
+      clearSpinTimers();
+      spinningSound.current?.pause();
+      if (pendingSpinRef.current) {
+        const pending = pendingSpinRef.current;
+        pendingSpinRef.current = null;
+        const liveGc = useAppStore.getState().wallet.gc;
+        useAppStore.getState().setWalletGc(liveGc + pending.gcDelta);
+        useAppStore.getState().setKatipuneroJackpot(pending.jackpot);
+        useAppStore.getState().incrementKatipuneroSpin();
+      }
+      spinningRef.current = false;
+    };
+  }, []);
+
   const spin = () => {
-    if (phase !== "idle") return;
+    if (spinningRef.current || phase !== "idle") return;
     if (wallet.gc < bet) {
       setMessage("Cannot spin. Change bet to a lower value.");
       playSound(betNoCashSound.current);
       return;
     }
 
+    spinningRef.current = true;
     playSound(spinSound.current);
     const rng = () => Math.random();
     const stateBefore = {
@@ -101,15 +151,23 @@ export function KatipuneroGame() {
     const result = applySpin(stateBefore, rng);
 
     if (!result.canSpin) {
+      spinningRef.current = false;
       setMessage(result.state.message);
       playSound(betNoCashSound.current);
       return;
     }
 
+    pendingSpinRef.current = {
+      gcDelta: result.state.gc - stateBefore.gc,
+      jackpot: result.state.jackpot,
+      reels: result.state.reels,
+      message: result.state.message,
+    };
+
     setPhase("hold");
     setMessage("Spinning…");
 
-    window.setTimeout(() => {
+    holdTimer.current = setTimeout(() => {
       setPhase("shuffle");
       playSound(spinningSound.current);
       shuffleInterval.current = setInterval(() => {
@@ -117,23 +175,25 @@ export function KatipuneroGame() {
       }, 80);
     }, 1000);
 
-    window.setTimeout(() => {
+    settleTimer.current = setTimeout(() => {
+      const pending = pendingSpinRef.current;
       if (shuffleInterval.current) clearInterval(shuffleInterval.current);
       spinningSound.current?.pause();
-      setDisplayReels(result.state.reels);
-      setMessage(result.state.message);
-      syncWalletFromEngine(result.state.gc, result.state.jackpot);
-      incrementKatipuneroSpin();
-      setPhase("idle");
-
-      if (session && result.state.message.includes("won")) {
-        addChatMessage({
-          handle: session.handle,
-          avatarColor: "#f5c518",
-          body: result.state.message,
-          kind: "win",
-        });
+      if (pending) {
+        setDisplayReels(pending.reels);
+        setMessage(pending.message);
+        commitPendingWallet();
+        if (session && pending.message.includes("won")) {
+          addChatMessage({
+            handle: session.handle,
+            avatarColor: "#f5c518",
+            body: pending.message,
+            kind: "win",
+          });
+        }
       }
+      spinningRef.current = false;
+      setPhase("idle");
     }, 2000);
   };
 

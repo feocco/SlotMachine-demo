@@ -35,7 +35,11 @@ function sortGames(games: Game[], sort: SortOption): Game[] {
   if (sort === "az") {
     return copy.sort((a, b) => a.name.localeCompare(b.name));
   }
-  return copy.sort((a) => (a.badges.includes("flagship") ? -1 : 1));
+  return copy.sort(
+    (a, b) =>
+      GAMES.findIndex((g) => g.id === a.id) -
+      GAMES.findIndex((g) => g.id === b.id),
+  );
 }
 
 export function CasinoCatalog() {

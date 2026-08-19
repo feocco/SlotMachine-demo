@@ -20,6 +20,11 @@ export function AuthSheet() {
   const [tabOverride, setTabOverride] = useState<"login" | "register" | null>(
     null,
   );
+  const [authForOverride, setAuthForOverride] = useState(auth);
+  if (auth !== authForOverride) {
+    setAuthForOverride(auth);
+    setTabOverride(null);
+  }
   const activeTab = tabOverride ?? tabFromUrl;
 
   const [email, setEmail] = useState("");

@@ -33,7 +33,7 @@ export function ChatDrawer() {
       <button
         type="button"
         onClick={toggleChat}
-        className="fixed bottom-6 right-6 z-30 flex size-14 items-center justify-center rounded-full bg-cta text-cta-ink shadow-lg hover:brightness-110 xl:hidden"
+        className="fixed bottom-6 right-6 z-30 flex size-14 items-center justify-center rounded-full bg-cta text-cta-ink shadow-lg hover:brightness-110"
         aria-label="Open lounge chat"
       >
         💬
